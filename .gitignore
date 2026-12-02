@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+configs/models.yaml
+.env
+.env.*
+.venv/
+results/
+data/
+*.log
+heartbeat*.log

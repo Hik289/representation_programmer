@@ -1,0 +1,22 @@
+# models.example.yaml — copy to configs/models.yaml and edit.
+# Endpoints and keys are NOT stored here. Set them as environment variables:
+#   export OPENAI_API_KEY=...            # required
+#   export OPENAI_BASE_URL=...           # optional, for an OpenAI-compatible endpoint
+#   export ANTHROPIC_API_KEY=...         # only for subject_alt_claude
+# The experiment scripts read the model id and retry settings from this file.
+
+subject:
+  id: gpt-5.6-sol            # model evaluated in the paper; replace with any chat model
+  provider: openai_sdk
+  max_retries: 6
+
+subject_alt_claude:
+  id: claude-sonnet-4-6
+  provider: anthropic_sdk
+  max_retries: 6
+  max_tokens: 4096
+
+protocol:
+  seeds: 1
+  meaningful_gap_pp: 3.0
+  seed_value: 20261123

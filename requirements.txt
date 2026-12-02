@@ -1,0 +1,7 @@
+# Python 3.11. Versions are the ones used for the paper.
+numpy==1.26.4          # experiments (numpy 2.x also works for the figure scripts)
+pillow==13.0.0         # PNG decoding in the validators
+openai==3.58.0         # subject-model client
+# optional
+anthropic==2.13.0      # only for Claude subjects (multi-model run)
+matplotlib==3.10.8     # only for figures/

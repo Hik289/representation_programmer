@@ -1,0 +1,277 @@
+{
+ "experiment": "H0.mm.think: Claude extended thinking on vs off, same run",
+ "models": [
+  "claude-opus-4-8",
+  "claude-sonnet-4-6",
+  "claude-haiku-4-5"
+ ],
+ "tasks": [
+  "e4_elf_write",
+  "e5_png_write",
+  "e6_elf_repair"
+ ],
+ "replicates": 1,
+ "items": {
+  "e4_elf_write": [
+   "e4_task_add_00",
+   "e4_task_add_01",
+   "e4_task_sub_00",
+   "e4_task_sub_01",
+   "e4_task_mul_00",
+   "e4_task_mul_01",
+   "e4_task_max2_00",
+   "e4_task_max2_01",
+   "e4_task_min2_00",
+   "e4_task_min2_01",
+   "e4_task_greater_00",
+   "e4_task_greater_01",
+   "e4_task_equal_00",
+   "e4_task_equal_01",
+   "e4_task_negate_00",
+   "e4_task_negate_01",
+   "e4_task_abs_val_00",
+   "e4_task_abs_val_01",
+   "e4_task_square_00",
+   "e4_task_square_01",
+   "e4_task_double_00",
+   "e4_task_double_01",
+   "e4_task_increment_00",
+   "e4_task_increment_01",
+   "e4_task_constant_7_00",
+   "e4_task_constant_7_01",
+   "e4_task_threshold_0_00",
+   "e4_task_threshold_0_01",
+   "e4_task_is_even_00",
+   "e4_task_is_even_01",
+   "e4_task_add_const_5_00",
+   "e4_task_add_const_5_01",
+   "e4_task_mul_const_3_00",
+   "e4_task_mul_const_3_01",
+   "e4_task_affine_2x1_00",
+   "e4_task_affine_2x1_01",
+   "e4_task_affine_3xm2_00",
+   "e4_task_affine_3xm2_01",
+   "e4_task_clamp_0_10_00",
+   "e4_task_clamp_0_10_01",
+   "e4_task_clamp_2_8_00",
+   "e4_task_clamp_2_8_01",
+   "e4_task_sign_00",
+   "e4_task_sign_01",
+   "e4_task_parity_00",
+   "e4_task_parity_01",
+   "e4_task_sum3_00",
+   "e4_task_sum3_01",
+   "e4_task_max3_00",
+   "e4_task_max3_01"
+  ],
+  "e5_png_write": [
+   "e5_png_000",
+   "e5_png_001",
+   "e5_png_002",
+   "e5_png_003",
+   "e5_png_004",
+   "e5_png_005",
+   "e5_png_006",
+   "e5_png_007",
+   "e5_png_008",
+   "e5_png_009",
+   "e5_png_010",
+   "e5_png_011",
+   "e5_png_012",
+   "e5_png_013",
+   "e5_png_014",
+   "e5_png_015",
+   "e5_png_016",
+   "e5_png_017",
+   "e5_png_018",
+   "e5_png_019",
+   "e5_png_020",
+   "e5_png_021",
+   "e5_png_022",
+   "e5_png_023",
+   "e5_png_024",
+   "e5_png_025",
+   "e5_png_026",
+   "e5_png_027",
+   "e5_png_028",
+   "e5_png_029"
+  ],
+  "e6_elf_repair": [
+   "e6_elf_000",
+   "e6_elf_001",
+   "e6_elf_002",
+   "e6_elf_003",
+   "e6_elf_004",
+   "e6_elf_005",
+   "e6_elf_006",
+   "e6_elf_007",
+   "e6_elf_008",
+   "e6_elf_009",
+   "e6_elf_010",
+   "e6_elf_011",
+   "e6_elf_012",
+   "e6_elf_013",
+   "e6_elf_014",
+   "e6_elf_015",
+   "e6_elf_016",
+   "e6_elf_017",
+   "e6_elf_018",
+   "e6_elf_019",
+   "e6_elf_020",
+   "e6_elf_021",
+   "e6_elf_022",
+   "e6_elf_023",
+   "e6_elf_024",
+   "e6_elf_025",
+   "e6_elf_026",
+   "e6_elf_027",
+   "e6_elf_028",
+   "e6_elf_029"
+  ]
+ },
+ "items_sha256": {
+  "e4_elf_write": "efbbb043fe52df4fc48215caff66f4104b85bd9cadc6aaaa85ef8bea22eebaa1",
+  "e5_png_write": "d0b42cb904561b1145aadab3bc8950ba816c165e1821088b242da762c962c22e",
+  "e6_elf_repair": "abed2f85ed91e9bfbcf505088b81f7ea7de77069326ee52a49951dbf4c79f056"
+ },
+ "arms": {
+  "think": {
+   "thinking": "enabled",
+   "budget_tokens": {
+    "e4_elf_write": 16000,
+    "e5_png_write": 16000,
+    "e6_elf_repair": 8000
+   },
+   "max_tokens": {
+    "e4_elf_write": 32000,
+    "e5_png_write": 32000,
+    "e6_elf_repair": 24000
+   }
+  },
+  "nothink": {
+   "thinking": "not set",
+   "max_tokens": 16000
+  }
+ },
+ "pairing": "for every item both arms run back to back; order think/nothink by SHA-256('think_order', model, item_id) parity",
+ "jobs": [
+  [
+   "claude-opus-4-8",
+   "e4_elf_write__pair",
+   1
+  ],
+  [
+   "claude-sonnet-4-6",
+   "e4_elf_write__pair",
+   1
+  ],
+  [
+   "claude-haiku-4-5",
+   "e4_elf_write__pair",
+   1
+  ],
+  [
+   "claude-opus-4-8",
+   "e5_png_write__pair",
+   1
+  ],
+  [
+   "claude-sonnet-4-6",
+   "e5_png_write__pair",
+   1
+  ],
+  [
+   "claude-haiku-4-5",
+   "e5_png_write__pair",
+   1
+  ],
+  [
+   "claude-opus-4-8",
+   "e6_elf_repair__pair",
+   1
+  ],
+  [
+   "claude-sonnet-4-6",
+   "e6_elf_repair__pair",
+   1
+  ],
+  [
+   "claude-haiku-4-5",
+   "e6_elf_repair__pair",
+   1
+  ],
+  [
+   "claude-opus-4-8",
+   "e4_elf_write__pair",
+   1
+  ],
+  [
+   "claude-sonnet-4-6",
+   "e4_elf_write__pair",
+   1
+  ],
+  [
+   "claude-haiku-4-5",
+   "e4_elf_write__pair",
+   1
+  ],
+  [
+   "claude-opus-4-8",
+   "e5_png_write__pair",
+   1
+  ],
+  [
+   "claude-sonnet-4-6",
+   "e5_png_write__pair",
+   1
+  ],
+  [
+   "claude-haiku-4-5",
+   "e5_png_write__pair",
+   1
+  ],
+  [
+   "claude-opus-4-8",
+   "e6_elf_repair__pair",
+   1
+  ],
+  [
+   "claude-sonnet-4-6",
+   "e6_elf_repair__pair",
+   1
+  ],
+  [
+   "claude-haiku-4-5",
+   "e6_elf_repair__pair",
+   1
+  ]
+ ],
+ "call_rules": {
+  "hard_timeout_s": 600,
+  "max_attempts_invalid": 3,
+  "e4_truncation_retry": "once, with the same reminder as the original E4 one-shot protocol",
+  "rate_limit": "429 -> no retry, item invalid (rate_limited); 3 consecutive -> runner pauses",
+  "invalid_over_10pct": "cell stops",
+  "lanes": 2
+ },
+ "prompts_validators_scorers": "identical to H0.mm (imported from the original drivers); only the thinking parameter differs",
+ "budget_history": {
+  "smoke (2026-11-30, 18 calls, results/raw/multimodel/think_smoke, not used)": {
+   "e4_elf_write": 8000,
+   "e5_png_write": 10000,
+   "e6_elf_repair": 8000
+  },
+  "full run": {
+   "e4_elf_write": 16000,
+   "e5_png_write": 16000,
+   "e6_elf_repair": 8000
+  }
+ },
+ "logging_note": "usage.output_tokens_details.thinking_tokens was added to the per-attempt log at the 2026-11-30 23:14 JST runner restart (call parameters unchanged); records written before it have output_tokens (total) only",
+ "preregistered_predictions": [
+  "If asymmetric reasoning is the main cause, at least claude-opus-4-8 shows a same-run paired difference think - nothink > 3 pp on E4 or E6.",
+  "If all three models stay at 0 on E4 with thinking on, 'only gpt-5.6-sol / gpt-5.6-terra write executable ELF in one shot' holds under matched reasoning."
+ ],
+ "extra_stop_rule": "any model x task think-arm cell with truncation rate > 30%: run to completion, report separately",
+ "launch": "python experiments/multimodel/run_mm.py --vendor anthropic --lanes 2 --plan think"
+}
