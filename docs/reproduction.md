@@ -140,7 +140,7 @@ Follow-up ("rescue") runs:
 | R4: E2 PNG structure recovery with field-name feedback | `python experiments/e2_structure/rescue_r4_png_field_feedback.py` | `rescue_r4_e2_png_field_feedback.json` |
 | var1: two repeated one-shot ELF passes (run-to-run variance) | `python experiments/e4_executable_write/var1_elf_oneshot_repeat.py --rep A` and `--rep B` (run in parallel), then `--aggregate` | `var1_elf_oneshot_repeat.json` |
 
-Multi-model replication (H0.mm): six subject models (`gpt-5.6-sol`, `gpt-5.6-luna`, `gpt-5.6-terra`,
+Multi-model replication: six subject models (`gpt-5.6-sol`, `gpt-5.6-luna`, `gpt-5.6-terra`,
 `claude-opus-4-8`, `claude-sonnet-4-6`, `claude-haiku-4-5`) on five task sets that re-use the original
 prompts, validators and scorers unchanged (imported from the drivers above):
 
@@ -149,8 +149,8 @@ prompts, validators and scorers unchanged (imported from the drivers above):
 | E4 ELF one-shot write (R3 sample set) | 50 | 3 |
 | E5 PNG one-shot write (compressed, original setting) | 30 | 3 |
 | E8 novel VM programs, standard vs. random opcode table | 60 x 2 | 2 |
-| E6 ELF one-shot repair (R2 sample set) | 30 | 1 (GPT side: sol and terra only) |
-| E1 binary direct read (stratified by task) | 60 | 1 (GPT side: sol and terra only) |
+| E6 ELF one-shot repair (R2 sample set) | 30 | 1 |
+| E1 binary direct read (stratified by task) | 60 | 1 |
 | E8 aliasing control: same 60 novel programs under two extra opcode tables (sequential 0xA1-0xA7, not aliased; unordered permutation of 0x01-0x07, aliased) | 60 x 2 | 1 |
 | Extended-thinking control (Claude models only): E4, E5, E6 with extended thinking on (budget 16000 / 16000 / 8000 tokens) vs. off, both arms per item in the same run | 50 / 30 / 30 x 2 | 1 |
 
@@ -160,7 +160,7 @@ python experiments/multimodel/run_mm.py --vendor openai --lanes 1 --plan full
 python experiments/multimodel/run_mm.py --vendor anthropic --lanes 1 --plan full
 python experiments/multimodel/analyze_mm.py      # -> results/verified/multimodel_*.json (no model calls)
 python experiments/multimodel/verify_anomalies.py  # label / extraction / patch checks (no model calls)
-# Extended-thinking control for the Claude models (H0.mm.think; plan frozen in experiments/multimodel/think_plan.json)
+# Extended-thinking control for the Claude models (plan frozen in experiments/multimodel/think_plan.json)
 python experiments/multimodel/run_mm.py --vendor anthropic --lanes 2 --plan think   # E4/E5/E6, thinking on vs off, same run
 python experiments/multimodel/run_mm.py --vendor anthropic --lanes 2 --plan think_rep   # opus E4, replicates 2-3 (think_rep_plan.json)
 python experiments/multimodel/review_checks.py   # hex-extraction check, intermediate-ELF search, duplicate-record views (no model calls)

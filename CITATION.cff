@@ -1,8 +1,22 @@
 cff-version: 1.2.0
-message: If you use this repository, please cite it using the metadata below.
+message: "If you use this code, please cite the paper below."
 title: representation_programmer
 type: software
 authors:
-- given-names: Xinyuan
-  family-names: Song
-repository-code: https://github.com/Hik289/representation_programmer
+  - given-names: Xinyuan
+    family-names: Song
+license: MIT
+repository-code: "https://github.com/Hik289/representation_programmer"
+keywords:
+  - language models
+  - benchmark
+  - raw representations
+  - program synthesis
+preferred-citation:
+  type: generic
+  title: "Beyond Source Code: Can Language Models Program Raw Representations?"
+  authors:
+    - given-names: Xinyuan
+      family-names: Song
+  year: 2026
+  url: "https://github.com/Hik289/representation_programmer"
