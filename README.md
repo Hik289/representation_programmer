@@ -30,9 +30,9 @@
 </div>
 
 <p align="center">
-  <img src="assets/overview.png" width="100%" alt="Overview of RepresentationBench: a seeded benchmark instance, matched interventions, and independent validation">
+  <img src="assets/overview.png" width="100%" alt="Overview of RepresentationBench: a benchmark instance under a sampled format, matched interventions, and independent validation">
 </p>
-<p align="center"><sub><b>Overview of RepresentationBench.</b> (a) A semantic task encoded under a seeded format, with its written specification. (b) Matched interventions, each changing one factor. (c) The model reads, writes, or repairs the artifact; independent validators check structure and behavior.</sub></p>
+<p align="center"><sub><b>Overview of RepresentationBench.</b> (a) A semantic task encoded under a sampled format, with its written specification. (b) Matched interventions, each changing one factor. (c) The model reads, writes, or repairs the artifact; independent validators check structure and behavior.</sub></p>
 
 ## Overview
 
@@ -40,7 +40,7 @@ Computers do not run source code. They execute machine instructions, load networ
 
 **RepresentationBench** is built to answer both. Models read, write, and repair ten families of raw representations, from network weights and virtual-machine bytecode to executables, images, and text encodings. Three design choices make every result interpretable:
 
-- **Seeded formats.** Every item is generated from a seed and comes with a written specification, so a correct answer cannot come from a memorized byte pattern.
+- **Sampled formats.** Every item uses a freshly sampled format and comes with a written specification, so a correct answer cannot come from a memorized byte pattern.
 - **Matched interventions.** Each control changes exactly one factor: the bytes but not the function, the rules but not the bytes, whether the rules are given at all, or whether a familiar opcode contradicts them.
 - **Independent validators.** Parsers, interpreters, sandboxes, and reference codecs check structure and behavior separately on sealed hidden tests. No model grades another model.
 
@@ -142,7 +142,7 @@ Every model executes novel VM programs under a supplied opcode map almost perfec
 
 ## The benchmark
 
-One library of 24 deterministic microtasks (arithmetic, comparisons, piecewise functions, aggregation, parity, and state transitions) is encoded as raw representations of ten kinds, so the same computation can appear as a small MLP, a VM program, a binary record, or a native executable. Each format seed fixes an encoding and its written specification, such as opcode values, operand order, field order, and byte order. Three operations define what the model must produce:
+One library of 24 deterministic microtasks (arithmetic, comparisons, piecewise functions, aggregation, parity, and state transitions) is encoded as raw representations of ten kinds, so the same computation can appear as a small MLP, a VM program, a binary record, or a native executable. Each sampled format fixes an encoding and its written specification, such as opcode values, operand order, field order, and byte order. Three operations define what the model must produce:
 
 - **Read.** Predict the behavior of an artifact on held-out inputs, or recover its fields under a supplied schema.
 - **Write.** Emit a complete artifact, such as a tensor, a byte string, or an executable, that satisfies a behavioral contract.
@@ -153,8 +153,8 @@ For hash and cipher artifacts, **Judge** replaces Repair and asks whether an int
 | Family | Rules | Operations | Independent check |
 | :--- | :--- | :--- | :--- |
 | Neural weights (MLPs) | supplied | Read · Write · Repair | NumPy forward pass |
-| Binary records, TLV | supplied, seeded | Read · Write · Repair | separate parser |
-| VM bytecode | supplied, seeded | Read · Write · Repair | second interpreter |
+| Binary records, TLV | supplied, sampled | Read · Write · Repair | separate parser |
+| VM bytecode | supplied, sampled | Read · Write · Repair | second interpreter |
 | Base64, UTF-8 | public or permuted | Read · Write · Repair | standard codecs |
 | Protobuf | public | Read · Write · Repair | varint parser |
 | ELF (x86-64), Wasm | public | Write · Repair | GNU `readelf`, WABT, sandbox |
@@ -183,7 +183,7 @@ This repository contains the **public-format suite** and its follow-ups: generat
 | Path | Contents |
 | :--- | :--- |
 | [`common/`](common) | Task library (24 integer functions), SHA-256 utilities, model client with a hard per-call timeout, tool discovery |
-| [`generators/`](generators) | Seeded task generators for every representation and the repair-bug injector |
+| [`generators/`](generators) | Deterministic task generators for every representation and the repair-bug injector |
 | [`validators/`](validators) | Format validators and scorers, each with a self-check |
 | [`experiments/`](experiments) | One driver per study, the rescue runs, and the multi-model replication |
 | [`analysis/`](analysis) | Offline audits of saved outcomes and scoring conventions |
