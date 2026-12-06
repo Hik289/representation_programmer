@@ -18,13 +18,13 @@
 </p>
 
 <p>
-  <a href="#overview">Overview</a> •
-  <a href="#key-findings">Key findings</a> •
-  <a href="#results">Results</a> •
-  <a href="#the-benchmark">Benchmark</a> •
-  <a href="#getting-started">Getting started</a> •
-  <a href="#reproducing-the-paper">Reproducing the paper</a> •
-  <a href="#citation">Citation</a>
+  <a href="#-overview"><b>Overview</b></a> &nbsp;·&nbsp;
+  <a href="#-key-findings"><b>Key findings</b></a> &nbsp;·&nbsp;
+  <a href="#-results"><b>Results</b></a> &nbsp;·&nbsp;
+  <a href="#-the-benchmark"><b>Benchmark</b></a> &nbsp;·&nbsp;
+  <a href="#-getting-started"><b>Getting started</b></a> &nbsp;·&nbsp;
+  <a href="#-reproducing-the-paper"><b>Reproducing the paper</b></a> &nbsp;·&nbsp;
+  <a href="#-citation"><b>Citation</b></a>
 </p>
 
 </div>
@@ -34,7 +34,7 @@
 </p>
 <p align="center"><sub><b>Overview of RepresentationBench.</b> (a) A semantic task encoded under a sampled format, with its written specification. (b) Matched interventions, each changing one factor. (c) The model reads, writes, or repairs the artifact; independent validators check structure and behavior.</sub></p>
 
-## Overview
+## 📖 Overview
 
 Computers do not run source code. They execute machine instructions, load network weights, decode binary files, and exchange encoded messages, and a toolchain of compilers, assemblers, encoders, and training loops stands between the code people write and the bytes machines consume. Recent work suggests that language models can bypass this toolchain and program raw representations directly. Two questions decide what such results mean: **does a success reflect the rules of the representation or a format recalled from pretraining, and does the resulting artifact actually work?**
 
@@ -52,7 +52,7 @@ Together, these controls show which of three abilities limits a model: knowing *
 - **[2026-12-05] 🧪 GPT-luna completes the six-model replication.** New runs with the original items, prompts, and validators fill its binary-reading (80.0%) and ELF-repair (40.0%) cells.
 - **[2026-12-01] 🚀 Code release.** Task generators, independent validators, experiment drivers, and offline re-scoring for the public-format suite.
 
-## Key findings
+## ✨ Key findings
 
 We evaluate seven frontier models from two providers: GPT-5.6-sol, -terra, and -luna (GPT-sol, GPT-terra, and GPT-luna below) and Claude Opus 4.8, Opus 4.6, Sonnet 4.6, and Haiku 4.5. Opus 4.8, Sonnet 4.6, and GPT-sol are the primary models.
 
@@ -110,7 +110,9 @@ The pattern extends to four further VM tasks, where random formats with the spec
 
 > **Takeaway.** Following a specification and building an exact artifact are distinct abilities. Language models can supply the semantics and follow the rules of a representation, while lightweight validators supply the exactness that public formats demand.
 
-## Results
+<a name="results"></a>
+
+## 📊 Results
 
 Success rate (%) on RepresentationBench. **Bold**: best per column; <ins>underlined</ins>: second best.
 
@@ -140,7 +142,9 @@ Success rate (%) on RepresentationBench. **Bold**: best per column; <ins>underli
 
 Every model executes novel VM programs under a supplied opcode map almost perfectly, yet only GPT-sol and GPT-terra write any correct ELF executable or PNG image, whose rules must be recalled from a public standard. Encodings, where every output byte must match, are the hardest core representation for five of the seven models.
 
-## The benchmark
+<a name="the-benchmark"></a>
+
+## 🧩 The benchmark
 
 One library of 24 deterministic microtasks (arithmetic, comparisons, piecewise functions, aggregation, parity, and state transitions) is encoded as raw representations of ten kinds, so the same computation can appear as a small MLP, a VM program, a binary record, or a native executable. Each sampled format fixes an encoding and its written specification, such as opcode values, operand order, field order, and byte order. Three operations define what the model must produce:
 
@@ -176,7 +180,7 @@ For hash and cipher artifacts, **Judge** replaces Repair and asks whether an int
 
 **Validation.** Gold answers come from the semantic source before encoding, and a second implementation recomputes them. Behavior is always judged on sealed hidden tests. An ELF file must parse under GNU `readelf` and then pass every hidden test in a filesystem- and network-isolated sandbox; a Wasm module must pass WABT validation and run correctly under Wasmtime; a PNG file is scored once for exact pixels and once for valid CRCs in every chunk. In the feedback condition, the validator returns a structural verdict, the number of public tests passed, and up to three failing cases, never the gold answer.
 
-## Repository
+## 📁 Repository
 
 This repository contains the **public-format suite** and its follow-ups: generators and validators for weights, binary records, encodings, PNG, WAV, TLV, Protobuf, Wasm, and ELF; the reading, writing, repair, feedback, and transfer experiments; the rescue runs; and the six-model replication. The **core board** and the targeted control studies (specification ablation, familiar and random formats, rule flips, the eleven-family opcode conflict, precision traces, and feedback budgets) are in the companion repository [**Hik289/representation-bench**](https://github.com/Hik289/representation-bench).
 
@@ -193,7 +197,9 @@ This repository contains the **public-format suite** and its follow-ups: generat
 | [`configs/`](configs) | Model configuration template |
 | [`docs/`](docs) | [Full guide](docs/reproduction.md) to running and reproducing every experiment |
 
-## Getting started
+<a name="getting-started"></a>
+
+## 🚀 Getting started
 
 **1. Install.** Python 3.11 is required, and the ELF experiments need Linux x86-64.
 
@@ -235,7 +241,7 @@ python experiments/multimodel/run_mm.py --vendor openai --lanes 1 --plan smoke
 > [!CAUTION]
 > Model-written ELF files are untrusted. The validators run them only inside a Bubblewrap sandbox with an empty environment, no network, and CPU, memory, and file-size limits. See [ELF execution sandbox](docs/reproduction.md#elf-execution-sandbox) before running new experiments.
 
-## Reproducing the paper
+## 🧪 Reproducing the paper
 
 The released archives contain the frozen inputs, saved model calls, and aggregate results, so every analysis runs offline. The results come from two repositories:
 
@@ -255,7 +261,7 @@ The released archives contain the frozen inputs, saved model calls, and aggregat
 
 `multimodel/analyze_mm.py` rebuilds the replication tables from the raw logs without model calls. The [reproduction guide](docs/reproduction.md#running-the-experiments) lists every driver with its options, including the feedback, transfer, extended-thinking, and aliasing runs.
 
-## Citation
+## 📝 Citation
 
 If you find this work useful, please cite:
 
@@ -268,6 +274,6 @@ If you find this work useful, please cite:
 }
 ```
 
-## License
+## 📜 License
 
 The code is released under the [MIT License](LICENSE).
